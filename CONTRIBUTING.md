@@ -12,7 +12,7 @@ Thanks for your interest in contributing! This guide covers everything you need 
 ### Clone and install
 
 ```bash
-git clone https://github.com/kaushikreddy/deep-research-agents.git
+git clone https://github.com/Lingikaushikreddy/parallel-researcher.git
 cd deep-research-agents
 
 # Install all dependencies (including dev tools)

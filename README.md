@@ -5,13 +5,11 @@
 ### The open-source deep research engine that researches 10 threads as fast as 1.
 
 Parallel multi-agent architecture. Adaptive depth. Confidence-scored citations.
-Ships as a CLI, Python library, and MCP server. Under 60 seconds per query. Under $0.05 per report.
+Ships as a CLI, Python library, and MCP server. Design targets: under 60 seconds and under $0.05 per report.
 
-[![PyPI version](https://img.shields.io/pypi/v/deep-research-agents.svg)](https://pypi.org/project/deep-research-agents/)
-[![Downloads](https://img.shields.io/pypi/dm/deep-research-agents.svg)](https://pypi.org/project/deep-research-agents/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://python.org)
-[![CI](https://img.shields.io/github/actions/workflow/status/kaushikreddy/deep-research-agents/ci.yml)](https://github.com/kaushikreddy/deep-research-agents/actions)
+[![CI](https://github.com/Lingikaushikreddy/parallel-researcher/actions/workflows/ci.yml/badge.svg)](https://github.com/Lingikaushikreddy/parallel-researcher/actions/workflows/ci.yml)
 
 </div>
 
@@ -19,14 +17,18 @@ Ships as a CLI, Python library, and MCP server. Under 60 seconds per query. Unde
 
 ## Install
 
+Not yet published to PyPI. Install from source:
+
 ```bash
-pip install deep-research-agents
+git clone https://github.com/Lingikaushikreddy/parallel-researcher.git
+cd parallel-researcher
+pip install -e .
 ```
 
-Or run instantly with zero install:
+Then run:
 
 ```bash
-uvx deep-research-agents "What are the latest breakthroughs in solid-state batteries?"
+deep-research-agents "What are the latest breakthroughs in solid-state batteries?"
 ```
 
 ## Architecture
@@ -215,7 +217,7 @@ export DRA_CORS_ORIGINS="https://app.example.com"
 | Metric | Target | Notes |
 |--------|--------|-------|
 | Query latency | < 60s (standard), < 120s (deep) | Parallel fan-out of N workers |
-| Cost per query | < $0.05 (standard) | Tiered models: strong for planning, cheap for research |
+| Cost per query (target) | < $0.05 (standard) | Tiered models: strong for planning, cheap for research |
 | Research depth | 1-3 adaptive rounds | Dual-threshold stopping (satisfaction + quality ≥ 0.8) |
 | Concurrency | 5 parallel workers (configurable) | `asyncio.gather` + `Semaphore` |
 
